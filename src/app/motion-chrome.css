@@ -1,0 +1,61 @@
+/* ---------- Ortak çerçeve hareketleri: üst menü, alt bilgi, sayfa başlığı, düğmeler, sayfa geçişi ----------
+   globals.css'teki sistemi (data-reveal + .is-in, html.reveal-ready, hero-word, fade-in, lz-rise) yeniden kullanır.
+   Yalnızca transform/opacity/clip-path canlandırılır; JS yokken her şey görünür kalır. */
+
+/* Katman sırası globals.css ile aynı; bu dosya önce yüklenirse sıra bozulmasın. */
+@layer theme, base, components, utilities;
+
+/* Düğmeler: üzerine gelince hafif yükselme ve yumuşak gölge (ok itmesi globals.css'te zaten var) */
+@layer components {
+  .btn { transition: background-color .25s, color .25s, border-color .25s, translate .3s var(--ease-out-soft), box-shadow .3s var(--ease-out-soft); }
+  .btn:hover { translate: 0 -2px; }
+  .btn-red:hover, .btn-dark:hover { box-shadow: 0 12px 24px -16px rgb(24 24 24 / .45); }
+  .btn:active { translate: 0 1px; box-shadow: none; }
+  .btn:is(:disabled, [aria-disabled="true"]) { translate: none; box-shadow: none; }
+  @media (prefers-reduced-motion: reduce) { .btn:hover { translate: none; } }
+}
+
+/* Üst menü: alt çizgi soldan uzar, ayrılınca sağa doğru çekilir; aktif sayfada çizgi kalıcıdır ve sayfa değişince büyüyerek yer değiştirir */
+.nav-link::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 6px; height: 2px; border-radius: 2px; background: var(--color-red); scale: 0 1; transform-origin: right; transition: scale .4s var(--ease-out-soft); pointer-events: none; }
+.nav-link:hover::after, .nav-link:focus-visible::after { scale: 1 1; transform-origin: left; }
+.nav-link[aria-current="page"]::after { scale: 1 1; transform-origin: left; }
+
+/* Sepet rozeti: adet değişince küçük bir belirme */
+.cart-badge { animation: cart-pop .45s var(--ease-out-soft) backwards; }
+@keyframes cart-pop { from { scale: .4; opacity: 0; } }
+
+/* Mobil menü: açılınca satırlar sırayla yükselir (hidden kalkınca animasyon her açılışta yeniden oynar) */
+.mnav-item { animation: lz-rise .45s var(--ease-out-soft) backwards; animation-delay: calc(.05s + min(var(--i, 0), 8) * 35ms); }
+
+/* Alt bilgi: bağlantılarda kayan ince çizgi, teklif bağlantısında ok çapraz itilir */
+.foot-link { position: relative; }
+.foot-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: calc(50% - .8em); height: 1px; background: var(--color-red); scale: 0 1; transform-origin: right; transition: scale .35s var(--ease-out-soft); pointer-events: none; }
+.foot-link:hover::after, .foot-link:focus-visible::after { scale: 1 1; transform-origin: left; }
+.foot-cta > [aria-hidden] { display: inline-block; transition: translate .3s var(--ease-out-soft); }
+.foot-cta:hover > [aria-hidden], .foot-cta:focus-visible > [aria-hidden] { translate: 3px -3px; }
+
+/* Sayfa başlığı: kelimeler hero-word ile yükselir; uzun kelimeler dar ekranda taşmasın */
+.page-hero__title .hero-word { max-width: 100%; }
+
+/* Bölüm başlığı: başlık göründükten hemen sonra yeşil çizgi soldan uzar */
+html.reveal-ready [data-reveal] .grow-line { transform-origin: left; scale: 0 1; transition: scale .7s var(--ease-out-soft) .25s; }
+html.reveal-ready [data-reveal].is-in .grow-line { scale: 1 1; }
+
+/* Proje kartı görseli: kaymak yerine perde gibi yukarıdan aşağı açılır */
+/* Perde çocuklara uygulanır: kendisi tamamen kırpılan öğeyi IntersectionObserver hiç görünür saymaz ve kart hiç açılmaz. */
+html.reveal-ready [data-reveal][data-reveal="wipe"] { opacity: 1; translate: none; }
+html.reveal-ready [data-reveal="wipe"] > * { transition: clip-path .9s var(--ease-out-soft), scale .5s var(--ease-out-soft); transition-delay: calc(.1s + min(var(--i, 0), 3) * 80ms), 0s; }
+html.reveal-ready [data-reveal="wipe"]:not(.is-in) > * { clip-path: inset(0 0 100% 0); }
+
+/* Sayfa geçişi: yalnızca site içi gezinmede ana içerik kısa bir süzülmeyle gelir (ilk yükleme hiç beklemez) */
+/* Çocuklara uygulanır: yükleme iskeletinden sonra akan sayfa yeni öğe olarak eklenince süzülme yeniden oynar */
+.route-in > * { animation: route-in .32s var(--ease-out-soft) backwards; }
+@keyframes route-in { from { opacity: 0; translate: 0 8px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .route-in > *, .mnav-item, .cart-badge { animation: none; }
+  .nav-link::after, .foot-link::after, .foot-cta > [aria-hidden] { transition: none; }
+  .foot-cta:hover > [aria-hidden], .foot-cta:focus-visible > [aria-hidden] { translate: none; }
+  html.reveal-ready [data-reveal="wipe"] > * { clip-path: none !important; transition: none; }
+  html.reveal-ready [data-reveal] .grow-line { scale: 1 1; transition: none; }
+}

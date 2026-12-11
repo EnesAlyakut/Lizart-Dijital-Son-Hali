@@ -1,0 +1,100 @@
+/* ---------- Hizmetler: sakin, amaçlı hareket ---------- */
+/* Gizli başlangıç durumları yalnızca html.reveal-ready altında; JS yoksa ya da hareket azaltılmışsa her şey görünür. */
+
+/* Liste satırı görseli: yönüne göre perde gibi açılır, içindeki fotoğraf hafif yakınlaşmadan yerine oturur */
+/* Perde gözlenen kutuya değil fotoğrafa uygulanır: kendisi tamamen kırpılan öğeyi IntersectionObserver hiç görünür saymaz. */
+.svc-media img, .svc-visual img { transition: scale .8s var(--ease-out-soft); }
+html.reveal-ready .svc-media img, html.reveal-ready .svc-visual img { transition: scale 1.4s var(--ease-out-soft) .05s; }
+html.reveal-ready [data-reveal].svc-media > img { transition: scale 1.4s var(--ease-out-soft) .05s, clip-path 1.05s var(--ease-out-soft) .05s; }
+html.reveal-ready [data-reveal="left"].svc-media:not(.is-in) > img { clip-path: inset(0 100% 0 0); }
+html.reveal-ready [data-reveal="right"].svc-media:not(.is-in) > img { clip-path: inset(0 0 0 100%); }
+html.reveal-ready [data-reveal].svc-media.is-in > img { clip-path: inset(0 0 0 0); }
+html.reveal-ready .svc-media:not(.is-in) img, html.reveal-ready .svc-visual:not(.is-in) img { scale: 1.12; }
+
+/* Sıra numarası: yanında kısa yeşil çizgi uzar */
+.svc-num { display: flex; align-items: center; gap: 12px; }
+.svc-num::after { content: ""; width: 28px; height: 2px; border-radius: 2px; background: var(--color-red); transform-origin: left; transition: scale .7s var(--ease-out-soft) .25s; }
+html.reveal-ready [data-reveal]:not(.is-in) .svc-num::after { scale: 0 1; }
+
+/* Kapsam maddeleri ve düğmeler sırayla gelir */
+.svc-bullets > li { transition: opacity .4s ease-out, translate .5s var(--ease-out-soft); transition-delay: calc(.2s + min(var(--c, 0), 5) * 70ms); }
+.svc-bullets > li > span { transition: scale .45s var(--ease-out-soft); transition-delay: calc(.3s + min(var(--c, 0), 5) * 70ms); }
+.svc-row .svc-actions { transition: opacity .4s ease-out .45s, translate .5s var(--ease-out-soft) .45s; }
+html.reveal-ready [data-reveal]:not(.is-in) .svc-bullets > li, html.reveal-ready .svc-row [data-reveal]:not(.is-in) .svc-actions { opacity: 0; translate: 0 8px; }
+html.reveal-ready [data-reveal]:not(.is-in) .svc-bullets > li > span { scale: 0; }
+
+/* Düğmeler: hafif yükselme ve gölge, basınca geri oturur (ok zaten ileri itilir) */
+.svc-actions .btn { transition: background-color .25s, color .25s, border-color .25s, translate .3s var(--ease-out-soft), box-shadow .3s; }
+
+@media (hover: hover) and (pointer: fine) {
+  html .svc-row:hover .svc-media img, html .svc-visual:hover img, html .svc-hero-media:hover img { scale: 1.04; transition-duration: .9s; transition-delay: 0s; }
+  .svc-row:hover .svc-num::after { scale: 1.6 1; transition-delay: 0s; }
+  .svc-actions .btn:hover { translate: 0 -2px; box-shadow: 0 12px 24px -16px rgb(24 24 24 / .55); }
+  .svc-actions .btn:active { translate: 0 1px; box-shadow: none; }
+  .svc-pill:hover { translate: 0 -2px; }
+}
+.svc-hero-media img { transition: scale .9s var(--ease-out-soft); }
+
+/* Rehber kartları: üst çizgi üzerine gelince ya da odakta yeşille dolar */
+.svc-guide { position: relative; }
+.svc-guide::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--color-red); transform-origin: left; scale: 0 1; transition: scale .6s var(--ease-out-soft); }
+.svc-guide:hover::before, .svc-guide:focus-within::before { scale: 1 1; }
+
+/* ---------- Hizmet detayı ---------- */
+/* Üst görsel: sayfa açılınca alttan yukarı açılır; perde %8'den başlar, görsel ilk karede boyanır (LCP gecikmez) */
+.svc-hero-media { animation: svc-unveil 1.1s var(--ease-out-soft) .12s backwards; }
+.svc-hero-media img { animation: svc-settle 1.6s var(--ease-out-soft) .12s backwards; }
+@keyframes svc-unveil { from { clip-path: inset(8% 0 0 0 round var(--radius-panel)); } to { clip-path: inset(0 0 0 0 round var(--radius-panel)); } }
+@keyframes svc-settle { from { scale: 1.14; } }
+
+/* Fayda başlığının altında yeşil çizgi soldan uzar */
+.svc-benefit::after { content: ""; display: block; width: 48px; height: 2px; margin-top: 18px; border-radius: 2px; background: var(--color-red); transform-origin: left; transition: scale .8s var(--ease-out-soft) .3s; }
+html.reveal-ready .svc-benefit[data-reveal]:not(.is-in)::after { scale: 0 1; }
+
+/* Kapsam ve çıktı listeleri: satırlar sırayla yükselir, satıra gelince alt çizgi yeşile dolar */
+.svc-list > li { position: relative; transition: opacity .4s ease-out, translate .5s var(--ease-out-soft); transition-delay: calc(.15s + min(var(--c, 0), 8) * 60ms); }
+html.reveal-ready [data-reveal]:not(.is-in) .svc-list > li { opacity: 0; translate: 0 10px; }
+.svc-list > li::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--color-red-ink); transform-origin: left; scale: 0 1; transition: scale .5s var(--ease-out-soft); pointer-events: none; }
+.svc-list > li:hover::after { scale: 1 1; }
+.svc-list .svc-idx { display: inline-block; transition: translate .35s var(--ease-out-soft); }
+.svc-list > li:hover .svc-idx { translate: 4px 0; }
+
+/* Çıktılardaki onay işareti çizilerek belirir */
+.svc-check { transition: scale .45s var(--ease-out-soft); transition-delay: calc(.25s + min(var(--c, 0), 8) * 60ms); }
+.svc-check path { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease-out; transition-delay: calc(.4s + min(var(--c, 0), 8) * 60ms); }
+html.reveal-ready [data-reveal]:not(.is-in) .svc-check { scale: .5; }
+html.reveal-ready [data-reveal]:not(.is-in) .svc-check path { stroke-dashoffset: 1; }
+
+/* Görsel bilgi kutusu: metin satırları fotoğraftan sonra sırayla gelir */
+.svc-visual figcaption > * { transition: opacity .45s ease-out, translate .55s var(--ease-out-soft); transition-delay: calc(.25s + var(--c, 0) * 80ms); }
+.svc-visual figcaption > :nth-child(2) { --c: 1; }
+.svc-visual figcaption > :nth-child(3) { --c: 2; }
+.svc-visual figcaption > :nth-child(4) { --c: 3; }
+html.reveal-ready .svc-visual:not(.is-in) figcaption > * { opacity: 0; translate: 0 10px; }
+
+/* Süreç: numaralar adım yükselirken küçükten belirir; üzerine gelince hafifçe büyür */
+.svc-process ol > li > span:first-child { transition: scale .55s var(--ease-out-soft), opacity .35s ease-out; transition-delay: calc(.2s + min(var(--i, 0), 5) * 110ms); }
+html.reveal-ready .svc-process ol > li[data-reveal]:not(.is-in) > span:first-child { scale: .5; opacity: 0; }
+.svc-process ol > li h3 { transition: color .3s; }
+@media (hover: hover) and (pointer: fine) {
+  .svc-process ol > li:hover > span:first-child { scale: 1.1; transition-delay: 0s; }
+  .svc-process ol > li:hover h3 { color: #B9DBA2; }
+}
+
+/* Diğer hizmetler */
+.svc-pill { transition: border-color .25s, background-color .25s, translate .3s var(--ease-out-soft); }
+
+@media (max-width: 700px) {
+  .svc-bullets > li, .svc-list > li { transition-delay: calc(.1s + min(var(--c, 0), 4) * 40ms); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-hero-media, .svc-hero-media img { animation: none; }
+  html.reveal-ready [data-reveal].svc-media > img, .svc-media, .svc-hero-media, .svc-visual { clip-path: none !important; }
+  .svc-media img, .svc-visual img, .svc-hero-media img, .svc-process ol > li > span:first-child, .svc-check { scale: none !important; }
+  .svc-num::after, .svc-benefit::after { scale: 1 1 !important; }
+  .svc-bullets > li, .svc-list > li, .svc-actions, .svc-visual figcaption > *, .svc-process ol > li > span:first-child { opacity: 1 !important; translate: none !important; }
+  .svc-bullets > li > span { scale: none !important; }
+  .svc-check path { stroke-dashoffset: 0 !important; }
+  .svc-actions .btn:hover, .svc-pill:hover, .svc-list > li:hover .svc-idx { translate: none; }
+}

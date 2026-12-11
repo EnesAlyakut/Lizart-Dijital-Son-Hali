@@ -1,0 +1,91 @@
+/* ---------- Blog yazısı sayfası (Türkçe ve İngilizce ortak düzen) ---------- */
+.post { padding-bottom: clamp(56px, 7vw, 96px); }
+
+/* Başlık alanı */
+.post-hero { padding: 32px 0 clamp(40px, 5vw, 56px); }
+.post-hero__inner { max-width: 880px; margin-top: clamp(36px, 5vw, 56px); text-align: center; display: grid; justify-items: center; }
+.post-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 12px; font-size: .9rem; color: var(--color-muted); }
+.post-cat { display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border-radius: 999px; background: color-mix(in srgb, var(--color-red) 22%, transparent); color: var(--color-red-ink); font-weight: 700; font-size: .82rem; transition: background-color .25s; }
+.post-cat:hover { background: color-mix(in srgb, var(--color-red) 38%, transparent); }
+.post-title { margin-top: 22px; font-size: clamp(2.2rem, 4.6vw, 3.9rem); line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; }
+.post-lead { margin-top: 20px; max-width: 38em; font-size: clamp(1.08rem, 1.4vw, 1.25rem); line-height: 1.65; color: var(--color-ink-2); text-wrap: pretty; }
+.post-byline { margin-top: 32px; width: 100%; max-width: 720px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-top: 22px; border-top: 1px solid var(--color-line); }
+.post-byline__who { display: flex; align-items: center; gap: 12px; text-align: left; }
+.post-byline__who small { display: block; font-size: .75rem; color: var(--color-muted); }
+.post-byline__who strong { display: block; font-size: .95rem; }
+.post-byline__mark { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 12px; background: #558053; color: #fff; font-family: Georgia, 'Times New Roman', serif; font-size: 1.25rem; }
+.post-byline__upd { margin-left: 6px; padding-left: 12px; border-left: 1px solid var(--color-line); font-size: .82rem; color: var(--color-muted); }
+
+/* Kapak */
+.post-cover { position: relative; aspect-ratio: 16 / 8; overflow: hidden; border-radius: var(--radius-panel); background: var(--color-stone); margin: 0; }
+@media (max-width: 767px) { .post-cover { aspect-ratio: 4 / 3; } }
+
+/* İçerik düzeni */
+.post-layout { display: grid; gap: 40px; margin-top: clamp(48px, 6vw, 80px); }
+@media (min-width: 1100px) { .post-layout { grid-template-columns: 220px minmax(0, 1fr) 220px; gap: 56px; } }
+.post-side { min-width: 0; }
+@media (max-width: 1099px) { .post-side { display: none; } }
+.post-toc { position: sticky; top: 112px; }
+.post-toc__title { font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--color-muted); }
+.post-toc ol { margin-top: 14px; display: grid; gap: 2px; border-left: 1px solid var(--color-line); }
+.post-toc a { position: relative; display: grid; grid-template-columns: 26px 1fr; gap: 4px; padding: 7px 0 7px 14px; font-size: .88rem; line-height: 1.4; color: var(--color-ink-2); transition: color .25s; }
+.post-toc a::before { content: ""; position: absolute; left: -1px; top: 6px; bottom: 6px; width: 2px; border-radius: 2px; background: var(--color-red-ink); scale: 1 0; transform-origin: top; transition: scale .35s var(--ease-out-soft); }
+.post-toc a:hover { color: var(--color-ink); }
+.post-toc a[aria-current] { color: var(--color-ink); font-weight: 700; }
+.post-toc a[aria-current]::before { scale: 1 1; }
+.post-toc__n { font-size: .74rem; font-weight: 700; color: var(--color-muted); padding-top: 1px; }
+
+/* Okuma tipografisi */
+.post-body { max-width: 42rem; width: 100%; margin-inline: auto; font-size: 1.125rem; line-height: 1.85; color: #2B2A27; }
+.post-body > p:first-child { font-size: 1.25rem; line-height: 1.7; color: var(--color-ink); }
+.post-body > * + * { margin-top: 1.25em; }
+.post-body h2 { position: relative; margin-top: 2.2em; padding-top: 18px; font-size: clamp(1.45rem, 2.4vw, 1.85rem); line-height: 1.25; letter-spacing: -.02em; color: var(--color-ink); scroll-margin-top: 110px; }
+.post-body h2::before { content: ""; position: absolute; left: 0; top: 0; width: 36px; height: 3px; border-radius: 3px; background: var(--color-red); }
+.post-body h3 { margin-top: 1.8em; font-size: 1.2rem; letter-spacing: -.01em; color: var(--color-ink); scroll-margin-top: 110px; }
+.post-body ul { list-style: none; padding-left: 0; display: grid; gap: .55em; }
+.post-body ul li { position: relative; padding-left: 1.6em; }
+.post-body ul li::before { content: ""; position: absolute; left: .2em; top: .72em; width: 8px; height: 8px; border-radius: 50%; background: var(--color-red); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-red) 22%, transparent); }
+.post-body strong { color: var(--color-ink); }
+.post-body a { color: var(--color-red-ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+
+/* Paylaşım */
+.post-share { position: relative; display: inline-flex; align-items: center; gap: 6px; }
+.post-share__label { margin-right: 4px; font-size: .82rem; font-weight: 700; color: var(--color-muted); }
+.post-share__btn { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--color-line); border-radius: 50%; background: var(--color-paper); color: var(--color-ink-2); transition: background-color .25s, border-color .25s, color .25s, translate .3s var(--ease-out-soft); }
+.post-share__btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.post-share__btn:hover { border-color: var(--color-ink); color: var(--color-ink); translate: 0 -2px; }
+.post-share__btn[data-done] { background: var(--color-red); border-color: var(--color-red); color: #16291F; }
+.post-share__toast { position: absolute; right: 0; top: calc(100% + 8px); padding: 6px 10px; border-radius: 8px; background: var(--color-ink); color: var(--color-bg); font-size: .78rem; font-weight: 600; white-space: nowrap; animation: lz-rise .3s var(--ease-out-soft) both; }
+
+/* Yazı sonu */
+/* Metin sütunuyla aynı genişlik ve hiza */
+.post-end { width: min(100% - 2 * clamp(20px, 4vw, 48px), 42rem); max-width: none; margin-top: clamp(48px, 6vw, 72px); display: grid; gap: 22px; }
+.post-end__card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 24px; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-paper); }
+.post-end__card p { font-weight: 600; }
+.post-back { justify-self: start; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--color-ink-2); transition: color .2s, gap .3s var(--ease-out-soft); }
+.post-back:hover { color: var(--color-ink); gap: 12px; }
+
+/* İlgili yazılar */
+.post-related { padding: clamp(56px, 7vw, 88px) 0; border-top: 1px solid var(--color-line); background: var(--color-paper); }
+.post-related__title { font-size: clamp(1.6rem, 2.6vw, 2.2rem); letter-spacing: -.02em; }
+.post-related__grid { margin-top: 32px; display: grid; gap: 28px; }
+/* Kart sayısı kadar sütun: iki yazı varsa sağda boş sütun kalmaz */
+@media (min-width: 768px) { .post-related__grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); } }
+.post-card { display: grid; gap: 14px; }
+.post-card__img { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius-card); background: var(--color-stone); }
+.post-card__img img { transition: scale .6s var(--ease-out-soft); }
+.post-card:hover .post-card__img img { scale: 1.05; }
+.post-card__meta { display: flex; align-items: center; gap: 10px; font-size: .85rem; color: var(--color-muted); }
+.post-card__title { font-size: 1.15rem; font-weight: 700; line-height: 1.35; }
+
+@media (prefers-reduced-motion: reduce) {
+  .post-toc a::before, .post-share__btn, .post-card__img img, .post-back { transition: none; }
+  .post-share__btn:hover { translate: none; }
+  .post-card:hover .post-card__img img { scale: 1; }
+  .post-share__toast { animation: none; }
+}
+
+/* Yazı içi görseller: metin sütunundan biraz taşar, yuvarlak köşeli */
+.post-body .post-figure { margin-block: 2em; }
+.post-body .post-figure img { display: block; border-radius: 18px; background: var(--color-stone); }
+@media (min-width: 900px) { .post-body .post-figure { margin-inline: -3rem; } }

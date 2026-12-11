@@ -1,0 +1,73 @@
+/* ---------- Ana sayfa hareketleri ----------
+   globals.css'teki sistemi (data-reveal + .is-in, html.reveal-ready, --ease-out-soft) tamamlar; onu tekrarlamaz.
+   Yalnızca transform/scale/translate, opacity ve clip-path canlandırılır. */
+
+/* İlk ekran fotoğrafları: kareler sırayla alttan açılır, görsel hafif yakınlaşmadan yerine oturur.
+   Perde yalnızca %8'den başlar: görsel ilk karede boyanır (LCP), açılış yine okunur. */
+.hero-gallery__images > div { animation: home-tile .7s var(--ease-out-soft) both; animation-delay: calc(.15s + var(--t, 0) * 80ms); }
+.hero-gallery__images > div img { animation: home-tile-img 1.1s var(--ease-out-soft) both; animation-delay: calc(.15s + var(--t, 0) * 80ms); }
+.hero-gallery__images > div:nth-child(2) { --t: 1; }
+.hero-gallery__images > div:nth-child(3) { --t: 2; }
+.hero-gallery__images > div:nth-child(4) { --t: 3; }
+/* Açılış perdesi varken: perde kalkarken oynasın ve intro-seen sınıfı (1.9 sn) gelmeden bitsin.
+   Yalnızca gecikme; görsel bu sürede de görünürdür (perdenin altında). */
+html:not(.intro-seen) .hero-gallery__images > div,
+html:not(.intro-seen) .hero-gallery__images > div img { animation-duration: .6s; animation-delay: calc(1.05s + var(--t, 0) * 60ms); }
+@keyframes home-tile { from { clip-path: inset(8% 0 0 0); } }
+@keyframes home-tile-img { from { scale: 1.15; } }
+
+/* Etiket: üzerine gelince hafifçe yükselir, üstünde kısa yeşil çizgi uzar; alttaki gölge koyulaşır */
+.hero-gallery__label { transition: translate .45s var(--ease-out-soft); }
+.hero-gallery__label::before { content: ""; position: absolute; left: 0; top: -10px; width: 26px; height: 2px; border-radius: 2px; background: #B9DBA2; transform-origin: left; scale: 0 1; transition: scale .45s var(--ease-out-soft); }
+.hero-gallery__images > div::after { transition: opacity .45s; }
+@media (hover: hover) {
+  .hero-gallery__images > div:hover .hero-gallery__label { translate: 0 -4px; }
+  .hero-gallery__images > div:hover .hero-gallery__label::before { scale: 1 1; }
+  .hero-gallery__images > div:hover::after { opacity: .85; }
+}
+
+/* Hizmetler: öne çıkan kart üzerine gelince hafifçe yükselir (reveal'in translate'iyle çakışmasın diye transform) */
+.home-services .card { transition: border-color .25s, transform .45s var(--ease-out-soft), box-shadow .45s var(--ease-out-soft); }
+html.reveal-ready .home-services .card[data-reveal] { transition: opacity .45s ease-out, translate .5s var(--ease-out-soft), border-color .25s, transform .45s var(--ease-out-soft), box-shadow .45s var(--ease-out-soft); }
+.home-services .card:is(:hover, :focus-visible) { transform: translateY(-4px); box-shadow: 0 26px 48px -30px rgb(24 24 24 / .4); }
+
+/* Hizmet satırları: alt çizgi soldan yeşile dolar, başlık kayar, ok dairesi ortadan dolar */
+.home-row { position: relative; }
+.home-row::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--color-red-ink); transform-origin: left; scale: 0 1; transition: scale .6s var(--ease-out-soft); pointer-events: none; }
+.home-row:is(:hover, :focus-within)::after { scale: 1 1; }
+.home-row__title { transition: translate .4s var(--ease-out-soft), color .25s; }
+.home-row a:is(:hover, :focus-visible) .home-row__title { translate: 6px 0; color: var(--color-red-ink); }
+.home-row__go { position: relative; isolation: isolate; overflow: hidden; transition: border-color .3s, color .3s; }
+.home-row__go::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--color-red); scale: 0; transition: scale .45s var(--ease-out-soft); }
+.home-row a:is(:hover, :focus-visible) .home-row__go { border-color: var(--color-red); color: var(--color-ink); }
+.home-row a:is(:hover, :focus-visible) .home-row__go::before { scale: 1; }
+.home-row a:focus-visible .arrow { translate: 4px 0; }
+
+/* Paketler bandı: görünür olunca alt kenarda yeşil çizgi soldan çizilir */
+.home-packages { position: relative; }
+.home-packages::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--color-red-ink); transform-origin: left; scale: 0 1; pointer-events: none; }
+html.reveal-ready .home-packages:has(.is-in)::after { scale: 1 1; transition: scale 1.4s var(--ease-out-soft) .2s; }
+
+/* Blog kartları: görsel girişte yakınlaşmadan oturur, üzerine gelince yakınlaşır; başlığın altı soldan çizilir */
+.home-post__img { transition: scale .8s var(--ease-out-soft); }
+.home-post:is(:hover, :focus-visible) .home-post__img { scale: 1.05; }
+html.reveal-ready .home-post[data-reveal].is-in .home-post__img { animation: home-settle 1.2s var(--ease-out-soft) backwards; animation-delay: calc(min(var(--i, 0), 3) * 80ms); }
+@keyframes home-settle { from { scale: 1.1; } }
+.home-post__t { background: linear-gradient(var(--color-red), var(--color-red)) 0 100% / 0% 2px no-repeat; padding-bottom: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-size .5s var(--ease-out-soft); }
+.home-post:is(:hover, :focus-visible) .home-post__t { background-size: 100% 2px; }
+
+/* SSS: açılan cevap hafifçe yükselir, simge döner, soru üzerine gelince kayar */
+.home-faq .faq-item[open] .faq-item__answer p { animation: lz-rise .45s var(--ease-out-soft) .05s both; }
+.home-faq .faq-item__icon svg { transition: rotate .4s var(--ease-out-soft); }
+.home-faq .faq-item[open] .faq-item__icon svg { rotate: 180deg; }
+.home-faq .faq-item__question { transition: translate .35s var(--ease-out-soft); }
+@media (hover: hover) { .home-faq .faq-item:not([open]) .faq-item__summary:hover .faq-item__question { translate: 4px 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-gallery__images > div, .hero-gallery__images > div img, .home-post__img, .home-faq .faq-item__answer p { animation: none !important; }
+  .hero-gallery__images > div:hover .hero-gallery__label, .home-row a .home-row__title, .home-faq .faq-item__question { translate: none !important; }
+  .home-services .card:is(:hover, :focus-visible) { transform: none; }
+  .home-post:is(:hover, :focus-visible) .home-post__img { scale: 1; }
+  .home-packages::after { scale: 1 1; }
+  .home-faq .faq-item[open] .faq-item__icon svg { rotate: none; }
+}

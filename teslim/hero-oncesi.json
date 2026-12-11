@@ -1,0 +1,28 @@
+{
+  "heroTitle": "Markanız için tasarlıyor, geliştiriyor ve üretiyoruz.",
+  "heroLead": "Web tasarımından reklama, video prodüksiyonundan mobil uygulamalara kadar markanızın dijital ihtiyaçlarını aynı yaratıcı bakışla ele alıyoruz.",
+  "heroImageWeb": "/img/foto/web-detay.webp",
+  "heroImagePoster": "/img/foto/basili-hero.webp",
+  "heroImageVideo": "/img/foto/video-kamera.webp",
+  "heroImageApp": "/img/foto/uygulama-hero.webp",
+  "servicesTitle": "Yedi uzmanlık, tek ekip",
+  "servicesLead": "Bir afişten uçtan uca dijital dönüşüme kadar her işi aynı planla, aynı özenle ve tek bir muhatapla yürütüyoruz.",
+  "projectsTitle": "Seçili çalışmalar",
+  "processTitle": "Dört adımda netlik",
+  "packagesTitle": "Başlamak için üç yol",
+  "blogTitle": "Karar vermeden önce okuyun",
+  "faqTitle": "Sık sorulan sorular",
+  "closingTitle": "Bir sonraki projenizi birlikte şekillendirelim.",
+  "closingButton": "Projenizi Anlatın",
+  "marquee": [
+    "Web tasarım",
+    "E-ticaret",
+    "SEO",
+    "Meta reklam yönetimi",
+    "Video çekimi",
+    "Video kurgu",
+    "Broşür ve afiş",
+    "Sosyal medya tasarımı",
+    "Mobil uygulama"
+  ]
+}
